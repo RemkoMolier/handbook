@@ -7,9 +7,9 @@ rumdl = "0.3.7"
 cocogitto = "7.0.0"
 # The links into other sites, in a job of their own.
 lychee = "0.24.2"
-# The workflows: actionlint checks them, using shellcheck for their scripts; zizmor audits
+# The workflows: jactionlint checks them, using shellcheck for their scripts; zizmor audits
 # their security.
-actionlint = "1.7.12"
+jactionlint = "2.6.0"
 shellcheck = "0.11.0"
 zizmor = "1.33.1"
 
@@ -21,7 +21,8 @@ run = [
   "gitleaks git --no-banner --redact",
   "gitleaks dir --no-banner --redact .",
   "rumdl check .",
-  "actionlint",
+  # Its security rules are zizmor's part.
+  "jactionlint --profile correctness",
   "zizmor .",
   # A repository without commits has no history to check yet.
   "if git rev-parse --verify -q HEAD >/dev/null; then cog check; else echo 'no commits yet'; fi",
