@@ -1,0 +1,36 @@
+# The tools and tasks of this repository.
+min_version = "2026.11.0"
+
+[tools]
+gitleaks = "8.30.1"
+rumdl = "0.3.7"
+cocogitto = "7.0.0"
+# The links into other sites, in a job of their own.
+lychee = "0.24.2"
+# The workflows: actionlint checks them, using shellcheck for their scripts; zizmor audits
+# their security.
+actionlint = "1.7.12"
+shellcheck = "0.11.0"
+zizmor = "1.33.1"
+
+[tasks.check]
+description = "Run every check of this repository"
+run = [
+  # Outside a readable repository, the history checks below would find nothing and pass.
+  "git rev-parse --git-dir >/dev/null",
+  "gitleaks git --no-banner --redact",
+  "gitleaks dir --no-banner --redact .",
+  "rumdl check .",
+  "actionlint",
+  "zizmor .",
+  # A repository without commits has no history to check yet.
+  "if git rev-parse --verify -q HEAD >/dev/null; then cog check; else echo 'no commits yet'; fi",
+]
+
+[tasks.links]
+description = "See whether the documents' links lead somewhere, on other sites too"
+run = "git ls-files -z --cached --others --exclude-standard '*.md' | xargs -0 lychee --no-progress --include-fragments=anchor-only --exclude-all-private"
+
+[tasks.fmt]
+description = "Fix what the Markdown standard can fix by itself"
+run = "rumdl fmt ."

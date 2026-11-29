@@ -1,0 +1,2 @@
+# Commit messages follow Conventional Commits; GitHub's own merge commits are exempt.
+ignore_merge_commits = true

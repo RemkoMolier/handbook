@@ -1,0 +1,40 @@
+# My Markdown standard, described in docs/standards/markdown.md of RemkoMolier/.github.
+# Every repository of mine keeps an exact copy of this file at its root.
+
+[MD003]
+style = "atx"
+
+[MD004]
+style = "dash"
+
+# Heading names unique in the whole document, so every heading has its own link anchor.
+[MD024]
+siblings-only = false
+
+# One sentence per line; no limit on a line's length.
+[MD013]
+line-length = 0
+reflow = true
+reflow-mode = "sentence-per-line"
+
+# Lazy numbering: every item of an ordered list is 1., so inserting one renumbers nothing.
+[MD029]
+style = "one"
+
+[MD049]
+style = "asterisk"
+
+[MD050]
+style = "asterisk"
+
+# A path from the root of a site: rumdl cannot look where it leads, so there are none.
+[MD057]
+absolute-links = "warn"
+
+[MD060]
+enabled = true
+style = "aligned"
+
+# A pull request template becomes the start of a description: no heading of its own.
+[per-file-ignores]
+".github/pull_request_template.md" = ["MD041"]

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledPlugins": {
+    "repo-requirements@remkomolier": true
+  },
+  "extraKnownMarketplaces": {
+    "remkomolier": {
+      "source": {
+        "source": "github",
+        "repo": "RemkoMolier/claude-plugins"
+      },
+      "autoUpdate": true
+    }
+  }
+}

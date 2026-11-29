@@ -1,0 +1,41 @@
+# Runs the repository's check on every pull request and every push to main.
+name: check
+
+on:
+  pull_request:
+    # Edited: the title is checked, too.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # GitHub's own runners: anyone can open a pull request on a public repository.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # gitleaks scans the whole history.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
+          version: 2026.11.14
+          # Also without a lock file, which the action would otherwise let pass.
+          install_args: --locked
+      # The squash makes the title the message of the commit on main.
+      - if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # cog does not look at a title that starts with Merge, nor at spaces before it.
+          case "$TITLE" in Merge* | [!a-zA-Z]*) echo "The title is no Conventional Commit." && exit 1 ;; esac
+          # cog verify crashes without an author.
+          git config user.name check
+          git config user.email check@localhost
+          mise exec -- cog verify -- "$TITLE"
+      - run: mise run check
